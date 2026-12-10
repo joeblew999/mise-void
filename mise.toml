@@ -1,30 +1,78 @@
 [tools]
 # 1. Void requires Node.js 24.22+ or 26.12+
-node = "26.13"
+node = "latest"
 
 # 2. Pin pnpm to ensure reproducible package management across the team
 pnpm = "latest"
 
+# 3. bits. 
+# void = "latest" (removed: not in mise registry)
+vp = "latest"
 
-[tasks.install]
+
+[env]
+# Make sure you update this after making an app :)
+APP_NAME="aaa"
+
+[tasks."install"]
 description = "install Void"
 run = """
 npm install -D void
 """
 
 
-[tasks.init]
-description = "init Void app with questions ..."
+[tasks."init"]
+description = "init Void app with our defaults."
 run = """
-npx void init
+mkdir -p {{ env.APP_NAME }}
+cd {{ env.APP_NAME }} && npx void init --toolchain vite-plus --framework	react --starter	sqlite --deploy	cloudflare
 """
 
-[tasks."init:clean"]
-description = "Delete everything except mise.toml"
+
+[tasks."init:fate"]
+description = "init Void app and Fate."
 run = """
+vp create fate -- {{ env.APP_NAME }} --template void 
+"""
+
+
+[tasks."init:delete"]
+description = "Delete everything except mise.toml and README.md"
+run = """
+shopt -s extglob
 rm -rf !(mise.toml|README.md)
 """
 
-[tasks.dev]
-description = "Start the local Void development server"
+
+
+
+
+[tasks."app:dev"]
+description = "Start the local Void development server. "
 run = "pnpm run dev"
+dir = "{{ env.APP_NAME }}"
+
+[tasks."app:db:studio:local"]
+description = "Start the local DB Studio server."
+run = "npx void db studio"
+dir = "{{ env.APP_NAME }}"
+
+[tasks."app:db:studio:remote"]
+description = "Start the remote DB Studio server."
+run = """
+npx void db execute --remote
+npx void db studio --remote
+"""
+dir = "{{ env.APP_NAME }}"
+
+[tasks."app:deploy"]
+description = "Start the local Void development server. https://void.cloud/reference/cli/deploy"
+run = "npx void deploy"
+dir = "{{ env.APP_NAME }}"
+
+[tasks."app:deploy:delete"]
+description = "Start the local Void development server. https://void.cloud/reference/cli/deploy"
+run = ""
+dir = "{{ env.APP_NAME }}"
+
+
