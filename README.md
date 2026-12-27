@@ -1,18 +1,18 @@
 # mise-void
 
-mise file for https://void.cloud/guide/quickstart 
+mise file for https://void.cloud
 
-install and run the boilerplate setup to stamp out a new project.
+CLI Reference: https://github.com/voidzero-dev/void
 
-```sh
-mise install
+Code: https://github.com/voidzero-dev/void
 
-mise init
-```
+NOTE: the "app" folder is used for all examples.
 
-The CLi can then be used from https://void.cloud/reference/cli
+## Examples
 
+### Fate
 
-```sh
-npx void ...
-```
+Fate gives you 
+
+https://github.com/nkzw-tech/fate
+https://fate.technology/integrations/void
